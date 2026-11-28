@@ -17,6 +17,7 @@
   tags:
     - keycloak
     - keycloak-postgresql
+    - postgresql
 
 - import_playbook: finallycoffee.base.lego_certificate
   when: keycloak_configure_lego_rfc2136 | default(true) | bool
@@ -37,6 +38,7 @@
   tags:
     - keycloak
     - keycloak-lego
+    - lego
 
 - name: Set up and configure keycloak
   hosts: "{{ keycloak_hosts | default('keycloak') }}"
@@ -46,6 +48,7 @@
     - role: finallycoffee.services.keycloak
   tags:
     - keycloak
+    - keycloak-only
 
 - import_playbook: finallycoffee.base.caddy_reverse_proxy
   when: keycloak_configure_caddy_reverse_proxy | default(false)
