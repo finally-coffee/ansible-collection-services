@@ -47,6 +47,7 @@
   tags:
     - pretix
     - pretix-valkey
+    - valkey
 
 - name: Install and configure pretix
   hosts: "{{ pretix_hosts | default('pretix') }}"
@@ -66,6 +67,7 @@
         pretix_config_celery_broker: >-2
           redis://:{{ pretix_redis_secret }}@{{ pretix_redis_bind_addr }}/2
       tags:
+        - pretix
         - pretix-only
     - role: finallycoffee.base.nginx
       when: pretix_configure_nginx | default(true)
